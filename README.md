@@ -56,6 +56,21 @@ Web interface: `http://localhost:3000`
 ### System Prompt (`backend/app/extractor.py`)
 
 > You are a strict financial document extraction engine. Extract invoice details ONLY from the provided document text. Never guess, fabricate, or calculate missing values. If any field is absent, illegible, or uncertain, return null for that field. Preserve numbers accurately without currency symbols. Keep uncertainty_notes short and factual when fields are missing or ambiguous.
+> ## Evaluation Report (Actual Measured)
+
+Evaluated using `python evaluate.py` against a labeled test dataset of 2 valid invoice PDFs and 1 intentionally corrupted PDF:
+
+| Metric | Result |
+| ------ | ------ |
+| **Total Documents** | 3 |
+| **Success Rate** | 2/3 (66.7%) |
+| **Failure Rate** | 1/3 (33.3% — expected failure on corrupted PDF) |
+| **Field Extraction Accuracy** | 12/12 (100.0%) |
+| **Avg Processing Time** | 1106.1 ms (~1.1s per valid document) |
+
+* **inv_001.pdf:** `[OK]` — 1148.3 ms
+* **inv_002.pdf:** `[OK]` — 1064.0 ms
+* **corrupt_sample.pdf:** `[EXPECTED/FAIL]` — 77.7 ms (`Failed to open file ... as type pdf.`)
 
 ### Disclosure
 
