@@ -14,7 +14,7 @@ def validate_invoice(
     """Run Task 3 validation rules on a single extracted document."""
     errors: List[Dict[str, str]] = []
 
-    if file_type == "spreadsheet" and not extracted.get("invoice_number"):
+    if file_type in ("spreadsheet", "xlsx", "xls", "csv") and not extracted.get("invoice_number"):
         return errors
 
     required_fields = ["invoice_number", "invoice_date", "supplier_name", "total", "currency"]
@@ -146,8 +146,16 @@ def run_cross_verification() -> Dict[str, Any]:
     finally:
         conn.close()
 
-    invoices = [d for d in docs if d["file_type"] in ("pdf", "image") and d.get("invoice_number")]
-    spreadsheets = [d for d in docs if d["file_type"] == "spreadsheet" and d.get("spreadsheet_rows_json")]
+    invoices = [
+        d for d in docs
+        if d["file_type"] in ("pdf", "image", "jpg", "jpeg", "png", "tiff", "tif")
+        and d.get("invoice_number")
+    ]
+    spreadsheets = [
+        d for d in docs
+        if d["file_type"] in ("spreadsheet", "xlsx", "xls", "csv")
+        and d.get("spreadsheet_rows_json")
+    ]
 
     pdf_conflicts: List[Dict[str, Any]] = []
     seen_map: Dict[str, List[Dict[str, Any]]] = {}
